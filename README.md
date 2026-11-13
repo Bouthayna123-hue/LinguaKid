@@ -1,2 +1,2 @@
 # BrainyKids
-an education game for kids, made by ASP.NET and Angular
+An education game for kids, made with ASP.NET and Angular
