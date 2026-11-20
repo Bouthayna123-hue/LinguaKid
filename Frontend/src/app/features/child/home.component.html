@@ -1,0 +1,36 @@
+<div class="home-shell">
+  <header class="topbar">
+    <a class="brand" routerLink="/home" aria-label="LinguaKids home"><span class="brand-mark">✦</span> Lingua<span>Kids</span></a>
+    <div class="user-area">
+      <div class="points"><span>⭐</span><strong>{{ child.totalPoints }}</strong><small>points</small></div>
+      <div class="profile-wrap">
+        <button class="profile-button" (click)="profileOpen = !profileOpen" [attr.aria-expanded]="profileOpen"><span class="avatar">{{ child.avatar }}</span><span class="hello">Hello, <strong>{{ child.firstName }}</strong>!</span><span class="chevron">⌄</span></button>
+        <div class="profile-menu" *ngIf="profileOpen"><a routerLink="/profile">My Profile</a><button type="button" (click)="logout()">Log out</button></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow">READY TO LEARN?</p><h1>Hello, little learner! <span>👋</span></h1><p>Are you ready to discover new words and learn three languages?</p><button class="primary-button" (click)="startPlaying()">Let’s Play! <span>→</span></button></div>
+      <div class="hero-art" aria-hidden="true"><div class="sun">☀️</div><div class="rainbow">🌈</div><div class="hero-child">🧒</div><div class="book-stack">📚</div><div class="letters">A B C</div></div>
+    </section>
+
+    <section class="stats" aria-label="Your progress">
+      <article class="stat-card points-card"><span class="stat-icon">⭐</span><div><strong>{{ child.totalPoints }}</strong><small>Total points</small></div></article>
+      <article class="stat-card games-card"><span class="stat-icon">🎮</span><div><strong>{{ child.gamesPlayed }}</strong><small>Games played</small></div></article>
+      <article class="stat-card answers-card"><span class="stat-icon">🏆</span><div><strong>{{ child.correctAnswers }}</strong><small>Correct answers</small></div></article>
+    </section>
+
+    <section class="themes-section" id="themes">
+      <div class="section-heading"><div><p class="eyebrow">PICK YOUR ADVENTURE</p><h2>Choose Your Theme!</h2><p>Pick a category and start learning!</p></div><span class="heading-sparkle">✦</span></div>
+      <div class="theme-grid">
+        <button class="theme-card" *ngFor="let theme of themes" [style.--theme-color]="theme.color" [class.selected]="selectedTheme === theme.id" (click)="chooseTheme(theme)">
+          <span class="theme-icon">{{ theme.icon }}</span>          <span class="theme-name">{{ theme.name }}</span><span class="theme-description">{{ theme.description }}</span><span class="theme-progress" *ngIf="getThemeProgress(theme.id) as progress">{{ progress.completed ? 'Completed' : progress.answers.length + ' / 10 answered' }}</span><span class="play-link">{{ getThemeProgress(theme.id)?.completed ? 'Play Again' : (getThemeProgress(theme.id) ? 'Continue' : 'Play') }} <b>→</b></span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="language-footer"><p>Learn three languages every day!</p><div><span>🇫🇷 French</span><span>🇹🇳 Arabic</span><span>🇬🇧 English</span></div></footer>
+  </main>
+</div>

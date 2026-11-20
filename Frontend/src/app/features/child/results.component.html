@@ -1,0 +1,45 @@
+<div class="results-shell" *ngIf="result">
+  <header class="results-topbar">
+    <a class="brand" routerLink="/home" aria-label="LinguaKids home"><span class="brand-mark">✦</span> Lingua<span>Kids</span></a>
+    <button type="button" class="home-button" (click)="chooseAnotherTheme()">⌂ Home</button>
+  </header>
+
+  <main class="results-main">
+    <section class="celebration-card">
+      <div class="confetti c1">✦</div><div class="confetti c2">●</div><div class="confetti c3">★</div><div class="confetti c4">✦</div><div class="confetti c5">●</div>
+      <div class="trophy">🏆</div>
+      <p class="eyebrow">QUIZ COMPLETE</p>
+      <h1>{{ celebrationMessage }}</h1>
+      <p class="theme-complete"><span>{{ result.themeIcon }}</span> {{ result.themeName }} adventure</p>
+
+      <div class="earned-stars" aria-label="Stars earned">
+        <span *ngFor="let star of stars" [class.earned]="star < result.stars">★</span>
+      </div>
+
+      <div class="score-display"><strong>{{ result.score }}</strong><span>/ 100 points</span></div>
+
+      <div class="stat-grid">
+        <article class="stat correct"><span>✓</span><div><strong>{{ result.correctAnswers }}</strong><small>Correct answers</small></div></article>
+        <article class="stat incorrect"><span>×</span><div><strong>{{ result.incorrectAnswers }}</strong><small>Incorrect answers</small></div></article>
+        <article class="stat percent"><span>%</span><div><strong>{{ result.percentage }}%</strong><small>Success</small></div></article>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="primary-action" (click)="playAgain()">↻ Play Again</button>
+        <button type="button" class="secondary-action" (click)="chooseAnotherTheme()">Choose Another Theme <span>→</span></button>
+      </div>
+
+      <button type="button" class="review-toggle" (click)="reviewOpen = !reviewOpen" [attr.aria-expanded]="reviewOpen">
+        {{ reviewOpen ? 'Hide' : 'Review' }} Answers <span>{{ reviewOpen ? '⌃' : '⌄' }}</span>
+      </button>
+
+      <section class="review-list" *ngIf="reviewOpen">
+        <article class="review-row" *ngFor="let answer of result.answers; let i = index" [class.good]="answer.isCorrect">
+          <div class="review-image">{{ answer.emoji }}</div>
+          <div class="review-copy"><small>Question {{ i + 1 }}</small><strong>{{ answer.questionText }}</strong><div class="review-answers"><span [class.correct-answer]="answer.isCorrect">Your answer: {{ answer.selectedAnswer }}</span><span *ngIf="!answer.isCorrect">Correct answer: {{ answer.correctAnswer }}</span></div><div class="review-translations">French: {{ answer.frenchWord }} · Arabic: {{ answer.arabicWord }} · English: {{ answer.englishWord }}</div></div>
+          <span class="review-mark">{{ answer.isCorrect ? '✓' : '×' }}</span>
+        </article>
+      </section>
+    </section>
+  </main>
+</div>

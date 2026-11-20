@@ -1,0 +1,44 @@
+<div class="quiz-shell">
+  <header class="quiz-topbar">
+    <a class="brand" routerLink="/home" aria-label="LinguaKids home"><span class="brand-mark">✦</span> Lingua<span>Kids</span></a>
+    <div class="theme-title"><span>{{ theme?.icon ?? '⭐' }}</span><strong>{{ theme?.name ?? 'Quiz' }}</strong></div>
+    <div class="quiz-actions"><div class="score"><span>⭐</span><strong>{{ score }}</strong><small>points</small></div><button type="button" class="exit-button" (click)="exitQuiz()">Exit Quiz</button></div>
+  </header>
+
+  <main class="quiz-main" *ngIf="questions.length && currentQuestion">
+    <section class="progress-section" aria-label="Quiz progress">
+      <div class="progress-label"><strong>{{ answeredCount }} / 10 answered</strong><span>{{ progressPercent }}%</span></div>
+      <div class="progress-track"><div class="progress-fill" [style.width.%]="progress"></div></div>
+    </section>
+
+    <section class="question-card">
+      <div class="language-badge" [class.french]="currentQuestion.questionLanguage === 'fr'" [class.arabic]="currentQuestion.questionLanguage === 'ar'" [class.english]="currentQuestion.questionLanguage === 'en'">
+        {{ currentQuestion.questionLanguage === 'fr' ? '🇫🇷 French' : currentQuestion.questionLanguage === 'ar' ? '🇹🇳 Arabic' : '🇬🇧 English' }}
+      </div>
+
+      <div class="illustration" aria-hidden="true"><span>{{ currentQuestion.emoji }}</span><i>✦</i><b>✦</b></div>
+      <h1 [dir]="currentQuestion.questionLanguage === 'ar' ? 'rtl' : 'ltr'">{{ currentQuestion.questionText }}</h1>
+
+      <div class="answers" role="radiogroup" aria-label="Answer choices">
+        <button type="button" class="answer-card" *ngFor="let option of currentQuestion.options; let i = index"
+          [class.selected]="selectedOptionId === option.id"
+          [class.correct]="validated && option.id === currentQuestion.correctAnswerId"
+          [class.wrong]="validated && selectedOptionId === option.id && option.id !== currentQuestion.correctAnswerId"
+          [disabled]="validated" (click)="selectAnswer(option.id)">
+          <span class="answer-letter">{{ ['A', 'B', 'C'][i] }}</span>
+          <strong>{{ option.text }}</strong>
+          <span class="answer-state" *ngIf="validated && option.id === currentQuestion.correctAnswerId">✓</span>
+          <span class="answer-state wrong-mark" *ngIf="validated && selectedOptionId === option.id && option.id !== currentQuestion.correctAnswerId">×</span>
+        </button>
+      </div>
+
+      <div class="feedback" *ngIf="validated" [class.success]="answerWasCorrect">
+        <div class="feedback-title"><span>{{ answerWasCorrect ? '🎉' : '💛' }}</span><strong>{{ answerWasCorrect ? 'Bravo! Excellent!' : 'Good try! Let’s learn together!' }}</strong></div>
+        <div class="translations"><span>{{ currentQuestion.emoji }}</span><div><strong>French: {{ currentQuestion.frenchWord }}</strong><strong>Arabic: {{ currentQuestion.arabicWord }}</strong><strong>English: {{ currentQuestion.englishWord }}</strong></div></div>
+      </div>
+
+      <button type="button" class="check-button" *ngIf="!validated" [disabled]="!selectedOptionId" (click)="checkAnswer()">Check My Answer <span>→</span></button>
+      <button type="button" class="check-button next-button" *ngIf="validated" (click)="nextQuestion()">{{ currentIndex === questions.length - 1 ? 'See My Results' : 'Next Question' }} <span>→</span></button>
+    </section>
+  </main>
+</div>

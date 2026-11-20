@@ -1,0 +1,55 @@
+<main class="auth-page">
+  <section class="story-panel">
+    <a class="brand" routerLink="/login" aria-label="LinguaKids home"><span class="brand-mark">✦</span> Lingua<span>Kids</span></a>
+    <div class="story-art" aria-hidden="true">
+      <div class="cloud cloud-one">☁</div><div class="cloud cloud-two">☁</div>
+      <div class="book">📚</div><div class="globe">🌍</div><div class="blocks">A B C</div><div class="child-art">🧒</div>
+      <span class="star star-one">✦</span><span class="star star-two">✦</span>
+    </div>
+    <div class="story-copy">
+      <h1>Learn, Play <span>&amp; Discover!</span></h1>
+      <p>Discover the joy of learning French, Arabic and English through fun games!</p>
+    </div>
+  </section>
+
+  <section class="form-panel">
+    <div class="auth-card">
+      <div class="mobile-brand"><span class="brand-mark">✦</span> Lingua<span>Kids</span></div>
+      <p class="eyebrow">{{ isRegistering ? 'JOIN THE ADVENTURE' : 'WELCOME BACK' }}</p>
+      <h2>{{ isRegistering ? 'Create your account' : 'Welcome Back!' }}</h2>
+      <p class="intro">{{ isRegistering ? 'Start your language adventure today.' : 'Log in to continue your learning adventure.' }}</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <label *ngIf="isRegistering">First name
+          <input formControlName="name" type="text" placeholder="Adam" />
+          <small>{{ fieldError('name') }}</small>
+        </label>
+        <label *ngIf="isRegistering">Last name
+          <input formControlName="lastName" type="text" placeholder="Ben Salah" />
+        </label>
+        <label *ngIf="isRegistering">Username
+          <input formControlName="username" type="text" placeholder="adam_kid" />
+        </label>
+        <label *ngIf="isRegistering">Age
+          <input formControlName="age" type="number" min="4" max="12" placeholder="6" />
+        </label>
+        <label>Email
+          <input formControlName="email" type="email" placeholder="you@example.com" />
+          <small>{{ fieldError('email') }}</small>
+        </label>
+        <label>Password
+          <span class="password-input"><input formControlName="password" [type]="showPassword ? 'text' : 'password'" placeholder="At least 6 characters" /><button type="button" class="eye" (click)="showPassword = !showPassword" [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">{{ showPassword ? '🙈' : '👁' }}</button></span>
+          <small>{{ fieldError('password') }}</small>
+        </label>
+        <label *ngIf="isRegistering">Confirm password
+          <input formControlName="confirmPassword" [type]="showPassword ? 'text' : 'password'" placeholder="Type your password again" />
+          <small>{{ fieldError('confirmPassword') }}</small>
+        </label>
+        <div class="form-options" *ngIf="!isRegistering"><label class="check"><input type="checkbox" /> Remember me</label><a href="#" (click)="$event.preventDefault()">Forgot password?</a></div>
+        <button class="primary-button" type="submit">{{ isRegistering ? 'Create Account' : 'Login' }} <span>→</span></button>
+      </form>
+      <p class="feedback" [class.error]="messageType === 'error'" *ngIf="message">{{ message }}</p>
+      <p class="switch-copy">{{ isRegistering ? 'Already have an account?' : 'Don’t have an account?' }} <button type="button" (click)="toggleMode()">{{ isRegistering ? 'Login' : 'Sign up' }}</button></p>
+    </div>
+  </section>
+</main>
