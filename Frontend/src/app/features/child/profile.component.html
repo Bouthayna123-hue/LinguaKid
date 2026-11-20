@@ -1,0 +1,14 @@
+<div class="profile-shell">
+  <header class="profile-topbar"><a class="brand" routerLink="/home"><span class="brand-mark">✦</span> Lingua<span>Kids</span></a><button class="back-button" (click)="goHome()">← Home</button></header>
+  <main>
+    <section class="profile-hero"><div class="profile-avatar">{{ child.avatar }}</div><div class="profile-info"><p class="eyebrow">MY PROFILE</p><h1 *ngIf="!editing">{{ child.firstName }}</h1><div class="edit-fields" *ngIf="editing"><input [(ngModel)]="child.firstName" aria-label="First name"><input [(ngModel)]="child.age" type="number" min="4" max="12" aria-label="Age"></div><p *ngIf="!editing">Age {{ child.age }} years</p></div><button class="edit-button" (click)="editing ? saveProfile() : editing = true">{{ editing ? 'Save Profile' : 'Edit Profile' }}</button></section>
+
+    <section class="profile-stats">
+      <article><span>⭐</span><strong>{{ stats.totalScore }}</strong><small>Total points</small></article><article><span>🎮</span><strong>{{ stats.totalQuizzes }}</strong><small>Quizzes played</small></article><article><span>🏆</span><strong>{{ stats.totalCorrect }}</strong><small>Correct answers</small></article><article><span>%</span><strong>{{ successPercentage }}%</strong><small>Success</small></article><article><span>★</span><strong>{{ stats.totalStars }}</strong><small>Total stars</small></article>
+    </section>
+
+    <section class="learning-section"><div class="section-heading"><div><p class="eyebrow">MY ADVENTURES</p><h2>Learning Progress</h2></div></div><div class="theme-progress-grid"><article *ngFor="let theme of themes" [style.--theme-color]="theme.color"><div class="theme-line"><span class="theme-icon">{{ theme.icon }}</span><div><strong>{{ theme.name }}</strong><small>{{ theme.answered }} / 10 answered · {{ theme.correct }} correct · {{ theme.incorrect }} incorrect</small></div><b>{{ theme.bestScore }}%</b></div><div class="progress-track"><div [style.width.%]="theme.bestScore"></div></div><small>Best score: {{ theme.bestScore }} / 100</small></article></div></section>
+
+    <section class="history-section"><div class="section-heading"><div><p class="eyebrow">MY RESULTS</p><h2>Recent Quiz History</h2></div></div><div class="history-list"><article *ngFor="let quiz of history"><span class="history-icon">{{ quiz.icon }}</span><div><strong>{{ quiz.theme }}</strong><small>{{ quiz.date }}</small></div><div class="history-score"><strong>{{ quiz.score }} / 100</strong><div><span *ngFor="let star of [1,2,3]" [class.earned]="star <= quiz.stars">★</span></div></div></article></div></section>
+  </main>
+</div>
