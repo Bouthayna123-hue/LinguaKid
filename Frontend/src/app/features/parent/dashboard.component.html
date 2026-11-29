@@ -1,0 +1,14 @@
+<main class="parent-page">
+  <header class="topbar"><a class="brand" routerLink="/parent">✦ Lingua<span>Kids</span></a><div><span>Welcome, {{ parentName }}</span><button type="button" class="logout" (click)="logout()">Log out</button></div></header>
+  <section class="intro"><div><p class="eyebrow">PARENT SPACE</p><h1>Your family's learning journey</h1><p>Add child profiles and follow progress from every game.</p></div><button type="button" class="primary" (click)="modalOpen = true">+ Add a child</button></section>
+  <p class="message" *ngIf="message">{{ message }}</p><p class="loading" *ngIf="loading">Loading your children...</p>
+  <section class="child-grid" *ngIf="!loading && cards.length">
+    <article class="child-card" *ngFor="let card of cards">
+      <div class="child-heading"><div class="avatar">{{ card.child.avatar || '🙂' }}</div><div><h2>{{ card.child.name }}</h2><small>Grade {{ card.child.gradeLevel }}</small></div><strong class="stars">★ {{ card.stats?.totalStars ?? card.child.totalStars }}</strong></div>
+      <div class="stats"><div><strong>{{ card.stats?.sessionsPlayed ?? 0 }}</strong><small>Games</small></div><div><strong>{{ card.stats?.successRate ?? 0 }}%</strong><small>Success</small></div><div><strong>{{ card.stats?.wordsLearned ?? 0 }}</strong><small>Words learned</small></div></div>
+      <div class="actions"><button type="button" class="secondary" (click)="review(card.child)">Review progress</button><button type="button" class="primary" (click)="play(card.child)">Open child map</button></div>
+    </article>
+  </section>
+  <section class="empty" *ngIf="!loading && cards.length === 0"><span>✦</span><h2>Start your family's adventure</h2><p>Create a child profile to begin tracking learning progress.</p><button type="button" class="primary" (click)="modalOpen = true">Add your first child</button></section>
+  <div class="modal-shade" *ngIf="modalOpen"><form class="modal" (ngSubmit)="addChild()"><header><div><p class="eyebrow">NEW PROFILE</p><h2>Add a child</h2></div><button type="button" class="close" (click)="modalOpen = false">×</button></header><label>Child's name<input name="name" [(ngModel)]="draft.name" required maxlength="100" placeholder="Child's first name"></label><div class="form-row"><label>Avatar<select name="avatar" [(ngModel)]="draft.avatar"><option value="👧">👧 Girl</option><option value="🧒">🧒 Child</option><option value="👦">👦 Boy</option></select></label><label>Grade<select name="grade" [(ngModel)]="draft.gradeLevel"><option [ngValue]="1">Grade 1</option><option [ngValue]="2">Grade 2</option><option [ngValue]="3">Grade 3</option></select></label></div><footer><button type="button" class="secondary" (click)="modalOpen = false">Cancel</button><button class="primary" type="submit" [disabled]="saving">{{ saving ? 'Saving...' : 'Create profile' }}</button></footer></form></div>
+</main>

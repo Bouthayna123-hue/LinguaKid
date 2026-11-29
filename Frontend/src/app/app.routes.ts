@@ -1,11 +1,16 @@
 import { Routes } from '@angular/router';
-import { adminGuard, childGuard } from './core/role.guard';
+import { adminGuard, childGuard, parentGuard } from './core/role.guard';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
   {
     path: 'login',
     loadComponent: () => import('./features/auth/login-register.component').then((m) => m.LoginRegisterComponent)
+  },
+  {
+    path: 'parent',
+    loadComponent: () => import('./features/parent/dashboard.component').then((m) => m.ParentDashboardComponent),
+    canActivate: [parentGuard]
   },
   {
     path: 'home',
@@ -23,8 +28,8 @@ export const routes: Routes = [
     loadComponent: () => import('./features/admin/admin-layout.component').then((m) => m.AdminLayoutComponent),
     children: [
       { path: '', loadComponent: () => import('./features/admin/admin-dashboard.component').then((m) => m.AdminDashboardComponent) },
-      { path: 'users', loadComponent: () => import('./features/admin/users-management.component').then((m) => m.UsersManagementComponent) },
       { path: 'themes', loadComponent: () => import('./features/admin/themes-management.component').then((m) => m.ThemesManagementComponent) },
+      { path: 'path', loadComponent: () => import('./features/admin/path-management.component').then((m) => m.PathManagementComponent) },
       { path: 'questions', loadComponent: () => import('./features/admin/questions-management.component').then((m) => m.QuestionsManagementComponent) }
     ]
   },

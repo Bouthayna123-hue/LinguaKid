@@ -9,6 +9,7 @@ export interface QuizQuestion {
   id: string;
   themeId: string;
   emoji: string;
+  imageUrl?: string;
   frenchWord: string;
   arabicWord: string;
   englishWord: string;
@@ -32,6 +33,7 @@ export interface AnswerReview {
 
 export interface QuizResult {
   quizId?: string;
+  levelId?: number;
   userId?: number;
   themeId: string;
   themeName: string;

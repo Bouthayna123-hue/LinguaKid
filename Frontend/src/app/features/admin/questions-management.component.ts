@@ -1,38 +1,74 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AdminService } from '../../core/admin.service';
-import { AdminQuestion } from '../../core/admin-models';
-import { QuestionsService } from '../../core/questions.service';
+import { Category } from '../../core/models/level.model';
+import { SaveWord, Word } from '../../core/models/word.model';
+import { LevelService } from '../../core/services/level.service';
+import { WordService } from '../../core/services/word.service';
 
-@Component({ standalone:true, imports:[CommonModule,FormsModule], templateUrl:'./questions-management.component.html', styleUrl:'./questions-management.component.scss' })
+@Component({ standalone: true, imports: [CommonModule, FormsModule], templateUrl: './questions-management.component.html', styleUrl: './questions-management.component.scss' })
 export class QuestionsManagementComponent {
-  readonly admin=inject(AdminService);
-  private readonly questionsService=inject(QuestionsService);
-  search=''; themeId='All'; modal=false; editing:AdminQuestion|null=null; error='';
-  draft:AdminQuestion=this.emptyQuestion();
-  get filtered(){return this.admin.questions.filter(q=>(this.themeId==='All'||q.themeId===this.themeId)&&(!this.search||`${q.frenchWord} ${q.arabicWord} ${q.englishWord}`.toLowerCase().includes(this.search.toLowerCase())))}
-  emptyQuestion():AdminQuestion{return{id:0,themeId:'animals',image:'',frenchWord:'',arabicWord:'',englishWord:'',questionLanguage:'fr',targetLanguage:'fr',options:['','',''],correctAnswer:''}}
-  themeName(id:string){return this.admin.themes.find(t=>t.id===id)?.name ?? id}
-  openAdd(){this.editing=null;this.draft=this.emptyQuestion();this.error='';this.modal=true}
-  openEdit(q:AdminQuestion){this.editing=q;this.draft={...q,options:[...q.options]};this.error='';this.modal=true}
-  save(){const d=this.draft;if(!d.themeId||!d.frenchWord.trim()||!d.arabicWord.trim()||!d.englishWord.trim()||d.options.some(o=>!o.trim())){this.error='Complete the translations and all three answers.';return}const unique=new Set(d.options.map(o=>o.trim()));if(unique.size!==3){this.error='The three answer choices must be different.';return}if(!d.options.includes(d.correctAnswer)){this.error='The correct answer must match one of the three choices.';return}d.options=d.options.map(o=>o.trim());if(this.editing)this.questionsService.update(d);else this.questionsService.add(d);this.admin.recalculateThemeQuestionCounts();this.modal=false}
-  deleteQuestion(q:AdminQuestion){if(window.confirm('Delete this question?')){this.questionsService.delete(q.id);this.admin.recalculateThemeQuestionCounts()}}
+  private readonly categoriesApi = inject(LevelService);
+  private readonly wordsApi = inject(WordService);
+  categories: Category[] = [];
+  words: Word[] = [];
+  draft: SaveWord = this.emptyDraft();
+  editingId: number | null = null;
+  loading = true;
+  saving = false;
+  message = '';
 
-  onImageSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => { this.draft.image = typeof reader.result === 'string' ? reader.result : ''; };
-    reader.readAsDataURL(file);
+  constructor() {
+    this.categoriesApi.getCategories().subscribe({
+      next: items => { this.categories = items; this.draft.categoryId ||= items[0]?.id ?? 0; },
+      error: () => { this.message = 'Could not load categories.'; }
+    });
+    this.load();
   }
 
-  isQuestionImageUrl(question: AdminQuestion): boolean {
-    return /^https?:\/\//i.test(question.image) || /^data:image\//i.test(question.image);
+  get categoryGroups(): { category: Category; words: Word[] }[] {
+    return this.categories.map(category => ({
+      category,
+      words: this.words.filter(word => word.categoryId === category.id)
+    }));
   }
 
-  isImageUrl(): boolean {
-    return /^https?:\/\//i.test(this.draft.image) || /^data:image\//i.test(this.draft.image);
+  get levelQuestionCount(): number { return this.words.filter(word => word.categoryId == null).length; }
+
+  load(): void {
+    this.loading = true;
+    this.wordsApi.getWords().subscribe({
+      next: words => { this.words = words; this.loading = false; },
+      error: () => { this.message = 'Could not load vocabulary from the API.'; this.loading = false; }
+    });
   }
+
+  categoryName(id: number | undefined): string { return this.categories.find(category => category.id === id)?.name ?? 'Uncategorized'; }
+
+  edit(word: Word): void {
+    this.editingId = word.id;
+    this.draft = { categoryId: word.categoryId ?? this.categories[0]?.id ?? 0, textFr: word.textFr, textEn: word.textEn, imageUrl: word.imageUrl, difficulty: word.difficulty ?? 1 };
+  }
+
+  cancel(): void { this.editingId = null; this.draft = this.emptyDraft(); this.draft.categoryId = this.categories[0]?.id ?? 0; }
+
+  save(): void {
+    if (!this.draft.textFr.trim() || !this.draft.textEn.trim() || !this.draft.categoryId || this.saving) return;
+    this.saving = true;
+    const request = this.editingId === null ? this.wordsApi.create(this.draft) : this.wordsApi.update(this.editingId, this.draft);
+    request.subscribe({
+      next: () => { this.message = this.editingId === null ? 'Vocabulary word added.' : 'Vocabulary word updated.'; this.cancel(); this.saving = false; this.load(); },
+      error: () => { this.message = 'Could not save the word. It may be used by an existing level or answer.'; this.saving = false; }
+    });
+  }
+
+  remove(word: Word): void {
+    if (!window.confirm(`Remove “${word.textEn}”?`)) return;
+    this.wordsApi.delete(word.id).subscribe({
+      next: () => { this.message = 'Vocabulary word removed.'; this.load(); },
+      error: () => { this.message = 'This word is already used by a level or saved answer and cannot be removed.'; }
+    });
+  }
+
+  private emptyDraft(): SaveWord { return { categoryId: 0, textFr: '', textEn: '', imageUrl: '', difficulty: 1 }; }
 }

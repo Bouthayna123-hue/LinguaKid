@@ -199,12 +199,15 @@ namespace KidsGames.Api.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("CategoryId")
+                    b.Property<int?>("CategoryId")
                         .HasColumnType("int");
 
                     b.Property<string>("GameType")
                         .IsRequired()
                         .HasColumnType("longtext");
+
+                    b.Property<int>("GradeLevel")
+                        .HasColumnType("int");
 
                     b.Property<int>("Order")
                         .HasColumnType("int");
@@ -268,15 +271,6 @@ namespace KidsGames.Api.Migrations
                         .IsUnique();
 
                     b.ToTable("Parents");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Email = "demo@kidsgames.local",
-                            Name = "Demo Parent",
-                            PasswordHash = ""
-                        });
                 });
 
             modelBuilder.Entity("KidsGames.Api.Models.Word", b =>
@@ -287,7 +281,7 @@ namespace KidsGames.Api.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("CategoryId")
+                    b.Property<int?>("CategoryId")
                         .HasColumnType("int");
 
                     b.Property<int>("Difficulty")
@@ -492,9 +486,7 @@ namespace KidsGames.Api.Migrations
                 {
                     b.HasOne("KidsGames.Api.Models.Category", "Category")
                         .WithMany()
-                        .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("CategoryId");
 
                     b.Navigation("Category");
                 });
@@ -522,9 +514,7 @@ namespace KidsGames.Api.Migrations
                 {
                     b.HasOne("KidsGames.Api.Models.Category", "Category")
                         .WithMany("Words")
-                        .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("CategoryId");
 
                     b.Navigation("Category");
                 });

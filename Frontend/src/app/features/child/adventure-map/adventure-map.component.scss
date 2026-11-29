@@ -1,0 +1,19 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.map-stage,
+.game-container {
+  height: 100%;
+  min-height: 0;
+}
+
+.game-container {
+  background: #8fd4ef;
+}
+
+.game-container canvas {
+  display: block;
+}

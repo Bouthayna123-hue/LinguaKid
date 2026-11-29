@@ -1,0 +1,20 @@
+# Frontend dependencies and generated output
+Frontend/node_modules/
+Frontend/dist/
+Frontend/.angular/
+
+# .NET build output and IDE state
+**/bin/
+**/obj/
+**/.vs/
+*.user
+*.suo
+
+# Local environment overrides
+**/appsettings.Local.json
+
+# Local EF tool and verification output
+.tools/
+KidsGames.Api/verify-build/
+KidsGames.Api/verify-ef-output/
+KidsGames.Api/verify-migrations.sql

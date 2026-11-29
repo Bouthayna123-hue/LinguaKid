@@ -25,11 +25,7 @@ public class AppDbContext : DbContext
         b.Entity<LevelWord>().HasKey(x => new { x.LevelId, x.WordId });
         b.Entity<Level>().Property(l => l.GameType).HasConversion<string>();
         b.Entity<ChildProgress>().HasIndex(p => new { p.ChildId, p.LevelId }).IsUnique();
-        // Seed data (becomes part of the migration)
-        b.Entity<Parent>().HasData(
-            new Parent { Id = 1, Name = "Demo Parent", Email = "demo@kidsgames.local", PasswordHash = "" });
-        
-
+        // Parent accounts are created through /auth/register.
         b.Entity<Category>().HasData(
             new Category { Id = 1, Name = "Animals" },
             new Category { Id = 2, Name = "Fruits" });

@@ -3,7 +3,7 @@ namespace KidsGames.Api.Models;
 public class Word
 {
     public int Id { get; set; }
-    public int CategoryId { get; set; }
+    public int? CategoryId { get; set; }
     public Category? Category { get; set; }
     public string ImageUrl { get; set; } = "";
     public string TextFr { get; set; } = "";

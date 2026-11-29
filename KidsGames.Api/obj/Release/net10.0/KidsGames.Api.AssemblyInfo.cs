@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KidsGames.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9698d0b579decd84498d037f29f8710646ec33e6")]
 [assembly: System.Reflection.AssemblyProductAttribute("KidsGames.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KidsGames.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
